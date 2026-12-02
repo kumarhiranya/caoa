@@ -25,7 +25,8 @@ completes each object's point cloud before aligning, and accounts for the symmet
   best-fitting one is kept.
 
 The paper also introduces **S2C-Completion (S2C-C)**: 8,500+ expert-annotated object–CAD pairs from Scan2CAD, a
-real-world benchmark for single-object completion.
+real-world benchmark for single-object completion. The S2C-C annotations and the annotation tool are in
+[kumarhiranya/S2CCompletion](https://github.com/kumarhiranya/S2CCompletion).
 
 ## Results
 
