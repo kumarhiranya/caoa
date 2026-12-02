@@ -5,7 +5,8 @@ scripts can re-score any model.
 
     uv run python scripts/unpack_release.py [--release release_v1] [--outputs outputs]
 
-Files are symlinked (configs and results are copied). Existing run folders are left alone.
+Files are symlinked (configs and results are copied). Existing run folders are left alone, and runs the release
+doesn't contain (the pipeline-only archive has one CAPCM and one OCAM) are skipped.
 """
 
 import argparse
@@ -41,10 +42,12 @@ def main():
         if d.exists():
             print(f"skip {d} (exists)")
             return
+        files = {dst: src for dst, src in files.items() if src.exists()}
+        if not files:  # e.g. the CAPCMs other than concat in the pipeline-only archive
+            print(f"skip {name} (not in this release)")
+            return
         d.mkdir(parents=True)
         for dst, src in files.items():
-            if not src.exists():
-                continue
             if src.suffix in (".json", ".yaml"):
                 shutil.copy2(src, d / dst)
             else:
