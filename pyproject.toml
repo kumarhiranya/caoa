@@ -16,6 +16,7 @@ dependencies = [
 dev = [
     "pytest>=8.0",
     "numpy-quaternion>=2024.0",  # tests: the upstream Scan2CAD benchmark script and a rotation-projection check
+    "matplotlib>=3.9",  # tests: imported by the verbatim SN-Indoor notebook code (tests/snindoor_ref.py)
 ]
 
 [build-system]
@@ -36,6 +37,9 @@ train = [
     "tensorboard>=2.18",
     "addict>=2.4",
     "scikit-learn>=1.5",  # SEM training: macro-F1
+]
+snindoor = [  # scripts/build_snindoor.py: SN-Indoor generation (raycasting); the version the original notebook ran
+    "open3d==0.19.0",
 ]
 notebook = [  # notebooks/single_scene_pipeline.ipynb
     "plotly>=5.24",

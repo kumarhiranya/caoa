@@ -8,9 +8,12 @@ configs/paths.local.yaml
 packages.json
 *.tar.zst
 release_v1/
-data/
+/data/
 
 # Claude Code (local only)
 CLAUDE.md
 CLAUDE.local.md
 .claude/
+
+# SN-Indoor generation notebook (original, kept local; reference for scripts/build_snindoor.py)
+ShapeNetAugmentation_3DV2026.ipynb
