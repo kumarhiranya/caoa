@@ -193,8 +193,8 @@ uv run python scripts/report.py                                                 
   booktitle={2026 International Conference on 3D Vision (3DV)},
   pages={427--436},
   year={2026},
-  organization={IEEE}
-  doi       = {10.1109/3DV69130.2026.00047}
+  organization={IEEE},
+  doi={10.1109/3DV69130.2026.00047}
 }
 ```
 
